@@ -15,20 +15,20 @@ description: "BIGVALUE 배포가 허용된 사용자의 HTML·정적 프론트·
 
 ## 인증과 명령
 
-Node 20 이상에서 아래 고정 버전 CLI를 사용한다.
+Node.js 20 이상에서 아래 CLI를 실행한다.
 
 ```sh
-npx -y @bigvalue-datamarketplace/deploy@0.4.0 login
-npx -y @bigvalue-datamarketplace/deploy@0.4.0 deploy deploy.json
+npx -y @bigvalue-datamarketplace/deploy@latest login
+npx -y @bigvalue-datamarketplace/deploy@latest deploy deploy.json
 ```
 
 MCP는 이 스킬을 제공하고, 실제 배포·관리는 CLI로 실행한다. MCP 연결과 CLI 로그인은 별개다. 로그인은 사용자가 브라우저에서 완료한다. CLI가 내부 허가증·정적 업로드 토큰·갱신을 처리하므로 AI가 이 값을 읽거나 옮기지 않는다. 로그인 자격은 사용자 홈, 비밀값 없는 앱·배포 ID는 프로젝트 `.bigvalue/<환경>.json`에 저장한다. `.bigvalue/`는 Git에서 제외하고 재배포를 위해 보존한다.
 
 `login`은 링크를 출력하고 최대 10분 기다린다. 중간 출력을 읽을 수 있는 실행 세션으로 시작해 링크를 즉시 사용자 메시지에 클릭 가능한 링크로 전달하고, 같은 프로세스의 로그인 완료를 확인한다.
 
-CLI는 운영 HTTPS API에 연결한다. 배포 권한이 허용된 활성 계정이 필요하다. CI에서는 웹 발급 배포 키를 `BIGVALUE_DEPLOY_KEY`로 제공할 수 있다.
+CLI는 운영 HTTPS API에 연결한다. 배포 권한이 허용된 활성 계정이 필요하다. CI·원격 서버처럼 브라우저 로그인이 불가한 환경에서는 웹 발급 배포 키를 `BIGVALUE_DEPLOY_KEY`로 제공할 수 있다.
 
-아래 명령은 `npx -y @bigvalue-datamarketplace/deploy@0.4.0` 뒤에 붙인다.
+아래 명령은 `npx -y @bigvalue-datamarketplace/deploy@latest` 뒤에 붙인다.
 
 | 명령 | 용도 |
 |---|---|
@@ -60,6 +60,8 @@ CLI는 운영 HTTPS API에 연결한다. 배포 권한이 허용된 활성 계�
 
 앱마다 origin은 다르지만 같은 상위 도메인을 공유한다. 앱 인증 쿠키는 `__Host-` 접두사·Secure·Path=/·Domain 미지정 방식을 권장하고 상태 변경 요청에는 CSRF 방어를 적용한다. 카카오·네이버 지도 등 도메인 제한 키를 사용하면 고객 키에 새 앱 주소를 등록하고 실제 지도 로드를 확인한다. 와일드카드 DNS가 지도 키의 허용 도메인을 자동 등록하지는 않는다.
 
+카카오·네이버 지도 설정이 남으면 `bigvalue-map-setup`을 참고해 실제 공개 주소에 맞는 안내를 제공할 수 있다. 기존 키가 있으면 새 주소 등록 여부부터 확인하고, 이미 정상 동작하면 발급 안내는 생략한다.
+
 ## 실행과 확인
 
 1. `whoami`로 인증을 확인하고 필요할 때 `login`한다. `url_mode: subdomain`과 `base_path: /`를 확인한다. 서버가 옛 사용자 경로를 반환하면 새 계약 적용 전이므로 배포를 중단하고 설정을 확인한다.
@@ -77,8 +79,8 @@ CLI는 운영 HTTPS API에 연결한다. 배포 권한이 허용된 활성 계�
 프로젝트 루트에서 실행한다. 기존 설정에서 필요한 값 하나만 추출해 JSON이나 `.env` 파일 전체가 아닌 **값의 원문**을 비공개 파일 또는 원문이 출력되지 않는 파이프로 전달한다. 값은 도구 출력·로그·명령 인자·대화·Git에 남기지 않는다.
 
 ```sh
-npx -y @bigvalue-datamarketplace/deploy@0.4.0 secret put MY_SECRET --input-file /private/value.txt
-npx -y @bigvalue-datamarketplace/deploy@0.4.0 secret delete MY_SECRET
+npx -y @bigvalue-datamarketplace/deploy@latest secret put MY_SECRET --input-file /private/value.txt
+npx -y @bigvalue-datamarketplace/deploy@latest secret delete MY_SECRET
 ```
 
 서버는 `env.MY_SECRET`으로 읽는다. 기존 Secret은 재배포해도 유지된다. 최초 공개와 Secret 등록은 별도이므로 등록 전 값이 없는 구간을 고려한다. 직접 만든 비공개 입력 파일은 처리 후 정리하고 사용자 원본은 지우지 않는다.

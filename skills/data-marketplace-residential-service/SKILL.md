@@ -45,6 +45,8 @@ When a Data Marketplace key is missing, use `bigvalue-api-key-setup` to give the
 
 Map keys remain separate: `KAKAO_MAP_KEY` or `NAVER_MAP_CLIENT_ID` goes in browser map config (`js/config.js` in the template); OpenStreetMap needs neither. Register the actual app address with the chosen map provider.
 
+If Kakao or Naver map setup remains after implementation, `bigvalue-map-setup` can help explain key issuance and domain registration using the project's actual address and settings. Skip issuance guidance when the map already works at that address.
+
 Never invent real keys, and inject real values at run time instead of committing them. Which keys you may invite into chat differs by key:
 
 - Data Marketplace secret keys go in server `.env` as `DATA_MARKETPLACE_API_KEY`; never invite them into chat.

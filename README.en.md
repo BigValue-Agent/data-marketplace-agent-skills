@@ -13,6 +13,7 @@ The plugin includes skills that describe task workflows and an MCP (Model Contex
 | Skill | Main features | Documentation |
 | --- | --- | --- |
 | API Key Setup | Prepares issuance links and guides allowed origins and key storage for browser or server calls. | [bigvalue-api-key-setup](skills/bigvalue-api-key-setup/SKILL.md) |
+| Map Key Setup | Guides Kakao and Naver map key issuance and configuration for the app's runtime environment. | [bigvalue-map-setup](skills/bigvalue-map-setup/SKILL.md) |
 | Residential Complex Finder | Finds complexes by criteria such as location, number of households, floor area, and price. Distinguishes verified criteria from items that need further checking. | [residential-complex-finder](skills/residential-complex-finder/SKILL.md) |
 | Residential Diagnostic Report | Analyzes transactions, prices, location, and housing composition for a complex or area, highlighting key findings and caveats. | [residential-diagnostic-report](skills/residential-diagnostic-report/SKILL.md) |
 | Residential Comparison Report | Compares two or more complexes, areas, or other targets using consistent criteria. Provides rankings or priorities on request. | [residential-comparison-report](skills/residential-comparison-report/SKILL.md) |

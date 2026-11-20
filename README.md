@@ -13,6 +13,7 @@ https://github.com/user-attachments/assets/658440a8-6439-45de-9b41-37fcb97f6dc2
 | 스킬 | 주요 기능 | 상세 문서 |
 | --- | --- | --- |
 | API 키 설정 | 호출 위치에 맞는 키 발급 링크와 허용 도메인·보관 위치를 안내합니다. | [bigvalue-api-key-setup](skills/bigvalue-api-key-setup/SKILL.md) |
+| 지도 키 설정 | 카카오·네이버 지도의 키 발급과 실행 환경에 맞는 연결 설정을 안내합니다. | [bigvalue-map-setup](skills/bigvalue-map-setup/SKILL.md) |
 | 조건별 단지 탐색 | 지역·세대수·면적·가격 등의 조건에 맞는 단지를 찾고, 확인한 조건과 추가 확인이 필요한 항목을 구분합니다. | [residential-complex-finder](skills/residential-complex-finder/SKILL.md) |
 | 주거 진단 | 단지나 지역의 거래·가격·입지·주거 구성을 분석하고, 주요 특징과 유의할 점을 정리합니다. | [residential-diagnostic-report](skills/residential-diagnostic-report/SKILL.md) |
 | 주거 비교 | 둘 이상의 단지·지역 등을 같은 기준으로 비교합니다. 요청에 따라 순위나 우선순위도 정리합니다. | [residential-comparison-report](skills/residential-comparison-report/SKILL.md) |
