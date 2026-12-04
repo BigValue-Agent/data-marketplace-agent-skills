@@ -205,7 +205,7 @@ window.createPanelUnitsModule = (context) => {
     // 신뢰등급(estimated_grade)은 호 단위 속성 — 단지·평형 화면으로 승격하지 않고 여기서만 보여준다.
     const estRows = ests.slice(0, 6).map((estimate) => `
       <div class="ud-price-row">
-        <span>산출시세 ${F.ym(estimate.estimated_standard_ym)}</span>
+        <span>AI 산출시세 ${F.ym(estimate.estimated_standard_ym)}</span>
         <b style="color:var(--est)">${F.price(estimate.estimated_price, { compact: true })}
           <small style="font-weight:500;color:var(--ink-3)">(${F.price(estimate.lowerlimit_estimated_price, { compact: true })}~${F.price(estimate.upperlimit_estimated_price, { compact: true })})${estimate.estimated_grade ? ` · 신뢰등급 ${F.esc(estimate.estimated_grade)}` : ""}</small></b>
       </div>`).join("");
@@ -214,7 +214,7 @@ window.createPanelUnitsModule = (context) => {
         <span>공시가격 ${F.esc(notice.notice_year)}년</span>
         <b style="color:var(--notice)">${F.price(notice.notice_price, { compact: true })}</b>
       </div>`).join("");
-    const errorRows = [["estimates", "산출시세"], ["notices", "공시가격"]].map(([kind, label]) => {
+    const errorRows = [["estimates", "AI 산출시세"], ["notices", "공시가격"]].map(([kind, label]) => {
       const price = state[kind];
       if (!price.error && !price.loading) return "";
       return `<p class="sec-note" style="margin:6px 0">${label}${price.loading ? "를 불러오는 중이에요." : "를 불러오지 못했어요."}
@@ -224,7 +224,7 @@ window.createPanelUnitsModule = (context) => {
     box.innerHTML = `<h4>${F.esc(unit.ho_name)}호 최신 가격 정보 <small style="font-weight:500;color:var(--ink-3)">전용 ${formatUnitArea(unit.private_area)} · 최신 기준월</small></h4>
       ${estRows || ""}${noticeRows || ""}
       ${errorRows}
-      ${!estRows && !noticeRows && !hasError ? `<p class="sec-note" style="margin:0">이 호의 산출시세·공시가격 정보가 없어요.</p>` : ""}`;
+      ${!estRows && !noticeRows && !hasError ? `<p class="sec-note" style="margin:0">이 호의 AI 산출시세·공시가격 정보가 없어요.</p>` : ""}`;
     box.querySelectorAll("[data-retry-price]").forEach((button) => {
       button.addEventListener("click", async () => {
         const kind = button.dataset.retryPrice;

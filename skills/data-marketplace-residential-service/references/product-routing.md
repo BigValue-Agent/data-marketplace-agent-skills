@@ -12,7 +12,7 @@ Use this as a decision table for product selection and combination. Start with `
 | Building/dong summary | Residential building/dong summary | Need building-level summaries or unit drill-down keys | `ppk`, `complex_key` | [residential-buildings.md](https://datamarket.bigvalue.ai/reference/ai/residential-buildings.md) |
 | Unit detail | Residential unit detail | Need dong/ho/area drill-down | `jpk`, `ppk`, `residential_type` | [residential-units.md](https://datamarket.bigvalue.ai/reference/ai/residential-units.md) |
 | Notice price | Residential notice price | Need the selected unit's official price | `ppk`, `jpk`; latest row first | [residential-notice-prices.md](https://datamarket.bigvalue.ai/reference/ai/residential-notice-prices.md) |
-| Realdeal | Residential realdeal history | Need transactions for the selected private-area/deal/period scope | `complex_key`, `residential_type`, private-area range, deal type, period | [residential-realdeal.md](https://datamarket.bigvalue.ai/reference/ai/residential-realdeal.md) |
+| Realdeal | Residential realdeal history | Transactions for one complex, parcel, or region | `complex_key` or `pnu`. For a regional lookup, choose `legaldong_code` (full 10-digit legal dong) or `legaldong_code_prefix` (first 5 digits for a district). Send both contract dates, up to 12 months inclusive. | [residential-realdeal.md](https://datamarket.bigvalue.ai/reference/ai/residential-realdeal.md) |
 | Estimated price | Residential estimated price detail | Need the selected unit's BigValue estimate | `ppk`, `jpk`; latest row first | [residential-estimated-prices.md](https://datamarket.bigvalue.ai/reference/ai/residential-estimated-prices.md) |
 
 ## Selection Rules

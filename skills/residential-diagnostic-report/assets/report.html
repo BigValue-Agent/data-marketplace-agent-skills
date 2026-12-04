@@ -240,7 +240,7 @@ td .badge,th .badge{margin-right:5px}
     bars   {caption?, series?, rows:[{label, value, display, sub?, note?, rank?, tag?, highlight?}]}
                                                     같은 단위 값을 한 축에 놓는 비교
     prices {basis:{real?, ai?, notice?}, items:[{name, rank?, sub?, badge?(글 또는 tag), aside?:{label, value}, chips?, band?, real?, ai?, notice?, note?}]}
-                                                    실거래·산출시세·공시가격을 나란히. 축마다 {value, display, note?}
+                                                    실거래·AI 산출시세·공시가격을 나란히. 축마다 {value, display, note?}
     series {legend?:[이름], rows:[{label, values:[n...], display?, partial?}], partialNote?}
                                                     월별 거래 건수처럼 기간 순서가 있는 값
     composition {rows:[{label, parts:[{label, value, display?}]}]}
@@ -286,7 +286,7 @@ const Kit = (() => {
   const str = v => v == null ? "" : String(v);
   const isNum = v => typeof v === "number" && Number.isFinite(v);
   const NA = "확인 불가";
-  const SERIES = {real: ["실거래가", "var(--real)", "실거래"], ai: ["AI 산출시세", "var(--ai)", "AI 시세"], notice: ["공시가격", "var(--notice)", "공시가격"]};
+  const SERIES = {real: ["실거래가", "var(--real)", "실거래"], ai: ["AI 산출시세", "var(--ai)", "AI 산출시세"], notice: ["공시가격", "var(--notice)", "공시가격"]};
   const STATUS = {pass: ["충족", "good"], fail: ["미충족", "bad"], unknown: ["확인 불가", "warn"],
     partial: ["일부 범위 확인", "warn"], unavailable: ["조회 불가", "bad"]};
   const TONES = ["info", "good", "warn", "bad"];
