@@ -47,7 +47,7 @@ Map keys remain separate: `KAKAO_MAP_KEY` or `NAVER_MAP_CLIENT_ID` goes in brows
 
 Never invent real keys, and inject real values at run time instead of committing them. Which keys you may invite into chat differs by key:
 
-- Data Marketplace secret keys go in server `.env` as `DATA_MARKETPLACE_API_KEY`; never invite them into chat.
+- Data Marketplace secret keys stay in the server's private configuration, never in code, chat, or the browser.
 - Kakao JavaScript keys and the Naver Dynamic Map Client ID are domain-restricted public runtime map keys that belong in browser map config, protected by domain registration rather than secrecy. Inviting the caller to paste these is fine.
 - For Naver Maps, NCP issues both a Client ID (`X-NCP-APIGW-API-KEY-ID`) and a Client Secret (`X-NCP-APIGW-API-KEY`). Browser Dynamic Map JS uses only the Client ID as `ncpKeyId`; the Client Secret is server-side REST-only and must never be placed in browser config.
 

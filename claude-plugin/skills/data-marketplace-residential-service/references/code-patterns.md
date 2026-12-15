@@ -86,7 +86,7 @@ Do not flatten bbox or filters into URL query parameters. Authenticate with `X-A
 
 ## Browser Boundary
 
-- With a backend, browser components call your server route and the server reads `DATA_MARKETPLACE_API_KEY`.
+- With a backend, browser components call your server route and the server reads the secret key from its private configuration.
 - Without a backend, use only a web-type key. The browser sends Origin automatically; do not set it manually or use `no-cors`.
 - Do not log API keys, request headers, or decrypted source configuration.
 

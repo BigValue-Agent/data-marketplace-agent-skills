@@ -10,7 +10,7 @@ description: 빅밸류 API 키 발급·연결·허용 도메인 설정 요청에
 | 호출 위치 | 발급 링크 | 고객 설정 |
 |---|---|---|
 | HTML·JS 브라우저 직접 호출 | `https://datamarket.bigvalue.ai/api-keys/new?type=web&name={키 명}&origin={실행 주소}` | 클라이언트 키 발급 후 프론트 설정에 입력 |
-| Python·Node 등 서버 호출 | `https://datamarket.bigvalue.ai/api-keys/new?type=server&name={키 명}` | 시크릿 키 발급 후 서버 `.env`의 `DATA_MARKETPLACE_API_KEY`에 직접 입력 |
+| 서버 호출 | `https://datamarket.bigvalue.ai/api-keys/new?type=server&name={키 명}` | 시크릿 키 발급 후 서버의 비공개 설정에 직접 입력 |
 | 기존 키의 허용 도메인 변경 | `https://datamarket.bigvalue.ai/api-keys` | 해당 클라이언트 키의 허용 도메인 수정, 불필요한 재발급 금지 |
 
 - 키 명은 프로젝트 용도에 맞게 준비하고 모든 쿼리 값은 URL 인코딩한다. 여러 주소는 `origin`을 반복한다. 예: `?type=web&name=map-test&origin=http%3A%2F%2Flocalhost%3A3001`
