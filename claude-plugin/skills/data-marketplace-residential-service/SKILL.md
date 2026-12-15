@@ -17,7 +17,7 @@ Use the live API Reference as the authority for the generated app's HTTP request
 
 For live API calls or runnable integration, use `https://datamarket-api.bigvalue.ai` as the default Data Marketplace base URL. Do not ask for a base URL unless the caller needs a non-default environment.
 
-**HITL gate:** A generic request to build a residential map service is not a composition or map SDK choice. If either answer is unresolved, ask the unresolved question(s) once and wait for the reply before creating or modifying files or adapting the template. An empty project, missing runtime keys, or OpenStreetMap being keyless does not count as a choice. Skip a question only when its answer already exists in the conversation or project files. If confirmation is unavailable or the caller explicitly delegates both defaults, use 완성형 and Kakao Maps (template default).
+**HITL gate:** A generic request to build a residential map service is not a composition or map SDK choice. If either answer is unresolved, ask the unresolved question(s) once and wait for the reply before creating or modifying files or adapting the template. An empty project, missing runtime keys, or OpenStreetMap being keyless does not count as a choice. Skip a question only when its answer already exists in the conversation or project files. If confirmation is unavailable or the caller explicitly delegates both defaults, use 완성형 and Kakao Maps (default).
 
 For composition, offer exactly three tiers, recommended first, using this Korean copy verbatim:
 
@@ -37,9 +37,9 @@ For composition, offer exactly three tiers, recommended first, using this Korean
 
 Tier to products: 기본형 = integrated location search + legal-dong detail + type markers + complex profile (4 products); legal-dong detail is called only for a selected region that advertises a polygon. Its recent realdeal summary comes from profile `recent_month6_*`, with no realdeal-history route or chart. 표준형 = 기본형 + complex shapes + realdeal history (6 products). 완성형 = all ten, adding buildings, units, notice prices, and estimated prices. A free-form custom mix must keep the 기본형 core and include the 동·호 surface for unit-scope notice/estimated prices. Realdeal does not depend on buildings.
 
-For the map, offer exactly three choices — Kakao Maps (template default), Naver Maps, or OpenStreetMap as a keyless alternative (present it to end users as 오픈소스 맵). Do not offer other map SDKs unless the caller asks. All three map adapters ship with `assets/map-service/`, so switching maps means loading exactly one of `js/map-adapter-kakao.js`, `js/map-adapter-naver.js`, or `js/map-adapter-osm.js` in `index.html` — do not rewrite the controller or the panels for it. Never read or compare a zoom number outside an adapter, and never gate marker calls on zoom: marker eligibility stays on the `BBOX_MAX_DEG` viewport span in every adapter. OpenStreetMap has no satellite layer, so that tool hides itself there.
+For the map, offer exactly three choices — Kakao Maps (default), Naver Maps, or OpenStreetMap as a keyless alternative (present it to end users as 오픈소스 맵). Do not offer other map SDKs unless the caller asks. Keep each map SDK behind a small adapter module (e.g. `map-adapter-kakao`, `map-adapter-naver`, `map-adapter-osm`) so switching maps means loading exactly one adapter — do not rewrite the controller or the panels for it. Never read or compare a zoom number outside an adapter, and never gate marker calls on zoom: marker eligibility stays on the `BBOX_MAX_DEG` viewport span in every adapter. OpenStreetMap has no satellite layer, so that tool hides itself there.
 
-After the composition and map SDK are resolved, missing runtime keys must not change the selected architecture or block implementation. Never switch to OpenStreetMap because a map key is missing. Finish the selected service, then name missing settings and their exact destinations. The bundled map uses a server proxy by default.
+After the composition and map SDK are resolved, missing runtime keys must not change the selected architecture or block implementation. Never switch to OpenStreetMap because a map key is missing. Finish the selected service, then name missing settings and their exact destinations. Use a server proxy for API keys by default.
 
 When a Data Marketplace key is missing, use `bigvalue-api-key-setup` to give the user a creation link prefilled with key name, type and required origins.
 
@@ -88,7 +88,7 @@ These are on-demand lookups, not a mandatory pre-read list; open each file only 
 - Read the relevant entries in `references/pitfalls.md` when resolving a contract or integration mistake.
 - Read `references/ui-recipes.md` when composing several products into a service screen.
 - Read `references/verification-checklist.md` before declaring a generated service complete.
-- For a full residential map service, adapt the bundled `assets/map-service/` files to the selected tier and current service contract instead of writing the service from scratch. Reuse files already acquired, then verify with `references/verification-checklist.md`.
+- For a full residential map service, build it from `references/ui-recipes.md` and `references/code-patterns.md` for the selected tier and current service contract, then verify with `references/verification-checklist.md`.
 
 ## Final Self-Check
 

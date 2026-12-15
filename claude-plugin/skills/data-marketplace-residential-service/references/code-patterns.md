@@ -39,13 +39,13 @@ export async function callDataProduct<T>(
   productSlug: string,
   body: DataProductBody,
 ): Promise<DataProductResponse<T>> {
-  const baseUrl = process.env.DATA_MARKETPLACE_BASE_URL ?? "https://datamarket-api.bigvalue.ai";
+  const baseUrl = "https://datamarket-api.bigvalue.ai";
   const res = await fetch(
     `${baseUrl}/api/v1/data-products/${apiDomain}/${productSlug}/query`,
     {
       method: "POST",
       headers: {
-        "X-API-KEY": process.env.DATA_MARKETPLACE_API_KEY ?? "",
+        "X-API-KEY": "YOUR_API_KEY", // 서버 설정에서 주입하고 파일에 실제 키를 넣지 않는다
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
@@ -107,4 +107,4 @@ async function callBrowserProduct(apiDomain, productSlug, body, publicWebKey) {
 }
 ```
 
-For the bundled map, keep the controller/panels and replace only the request transport in `js/api.js` and public configuration in `js/config.js`: map each app route to its documented product, translate URL parameters into the same POST body used by the server example, and preserve response wrappers, cancellation and error handling. Remove the `/api/*` proxy dependency only for an explicitly browser-only app. Keep server keys out of this adaptation.
+For a browser-only map, keep the controller/panels and replace only the request transport (API module) and public configuration (config module): map each app route to its documented product, translate URL parameters into the same POST body used by the server example, and preserve response wrappers, cancellation and error handling. Remove the `/api/*` proxy dependency only for an explicitly browser-only app. Keep server keys out of this adaptation.

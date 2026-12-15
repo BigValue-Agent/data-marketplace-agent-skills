@@ -27,7 +27,7 @@ Use these recipes to compose product calls into residential service screens.
 ## Map-First Layout Grammar
 
 1. Use a map-first workspace, not a marketing landing page.
-2. Desktop layout should be: top search/filter bar, a results list (the bundled template's floating search-result card satisfies this), full-height map, right detail drawer.
+2. Desktop layout should be: top search/filter bar, a results list (a floating search-result card satisfies this), full-height map, right detail drawer.
 3. Mobile layout should keep search first, then map, then bottom-sheet or drawer detail.
 4. Show markers when the initial bbox is eligible; otherwise show a clear zoom-in guide instead of forcing a marker call.
 5. Keep browser code behind the generated app backend; do not call Data Marketplace directly from the browser.
