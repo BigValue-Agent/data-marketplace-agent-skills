@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BigValue-Agent/korea-real-estate",
+  "title": "BigValue Korea Real Estate Data",
+  "description": "Korean housing data: transaction prices, estimated and official prices, complex and unit details",
+  "websiteUrl": "https://datamarket.bigvalue.ai/ai",
+  "repository": {
+    "url": "https://github.com/BigValue-Agent/data-marketplace-agent-skills",
+    "source": "github"
+  },
+  "version": "0.7.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://datamarket-mcp.bigvalue.ai/mcp",
+      "headers": [
+        {
+          "name": "X-API-KEY",
+          "description": "BigValue Data Marketplace server (secret) API key. Leave empty to sign in with OAuth instead.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
