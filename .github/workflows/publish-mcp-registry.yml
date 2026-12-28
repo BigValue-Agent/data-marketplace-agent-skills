@@ -1,5 +1,5 @@
 # 공개 저장소(BigValue-Agent/data-marketplace-agent-skills)에서 실행된다.
-# 정본은 data-marketplace 저장소의 agent-integrations/plugin/ 이다. 아직 실행한 적은 없다.
+# 정본은 data-marketplace 저장소의 agent-integrations/plugin/ 이다.
 # 다운로드·검증·로그인·게시 단계는 공식 문서의 예시를 그대로 따랐다(패키지 게시 단계만 뺐다. 원격 전용 서버다).
 #   https://modelcontextprotocol.io/registry/github-actions  (확인 2026-12-27)
 name: Publish to MCP Registry
