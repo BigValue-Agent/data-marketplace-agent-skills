@@ -1,0 +1,72 @@
+# 공개 저장소(BigValue-Agent/data-marketplace-agent-skills)에서 실행된다.
+# 정본은 data-marketplace 저장소의 agent-integrations/plugin/ 이다. 아직 실행한 적은 없다.
+# 다운로드·검증·로그인·게시 단계는 공식 문서의 예시를 그대로 따랐다(패키지 게시 단계만 뺐다. 원격 전용 서버다).
+#   https://modelcontextprotocol.io/registry/github-actions  (확인 2026-12-27)
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["mcp-v*"] # 예: mcp-v0.7.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # OIDC 로그인은 io.github.BigValue-Agent/* 전체를 게시·덮어쓸 수 있다.
+    # 이 파일을 올리기 전에 저장소 Settings > Environments 에 이 environment 를 만들고
+    # 필수 승인자를 지정한다. 없는 environment 는 보호 규칙 없이 자동으로 만들어진다.
+    environment: mcp-registry-publish
+    permissions:
+      id-token: write # OIDC 인증에 필요
+      contents: read
+    env:
+      # 공식 문서가 고정해 둔 버전이다. 올릴 때는 릴리스를 확인하고 이 값을 직접 바꾼다.
+      MCP_PUBLISHER_VERSION: v1.8.1
+      SERVER_DIR: mcp-registry
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Check that the tag matches server.json
+        if: startsWith(github.ref, 'refs/tags/mcp-v')
+        run: |
+          set -euo pipefail
+          tag_version="${GITHUB_REF#refs/tags/mcp-v}"
+          file_version="$(jq -r '.version' "$SERVER_DIR/server.json")"
+          if [ "$tag_version" != "$file_version" ]; then
+            echo "tag $tag_version != server.json $file_version" >&2
+            exit 1
+          fi
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Validate server.json
+        working-directory: ${{ env.SERVER_DIR }}
+        run: $GITHUB_WORKSPACE/mcp-publisher validate
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        working-directory: ${{ env.SERVER_DIR }}
+        run: $GITHUB_WORKSPACE/mcp-publisher publish
