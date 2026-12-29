@@ -15,10 +15,18 @@ description: BigValue Real Estate 플러그인 설치 후 Data Marketplace MCP �
 
 ## 상태 확인
 
+Cursor (Grok Build)에서는 아래의 Cursor 경로를 바로 따른다.
+
 1. 현재 클라이언트를 식별한다. Claude Code에서는 `claude plugin list --json`과 `claude mcp list`, Codex에서는 `codex plugin list --json`과 `codex mcp list --json`을 쓴다. 셸 승인이 필요하면 먼저 받는다.
 2. 플러그인 `bigvalue-realestate`가 설치·활성 상태인지 확인한다.
 3. MCP 서버 `bigvalue-realestate`의 상태를 확인한다. 로그인 전에는 서버가 연결 자체를 거절하므로 `! Needs authentication`으로 표시되고, `✔ Connected`면 로그인된 것이다. 확실히 하려면 대표 도구를 한 번 호출해 확인한다.
 4. 상태만 요청받았으면 판정 결과를 한국어로 보고하고 아무것도 바꾸지 않는다.
+
+## Cursor (Grok Build) 경로
+
+1. 이 편집기에서는 Claude Code나 Codex 명령을 실행하지 않는다. **Customize**에서 스킬과 MCP 서버의 활성 상태를 확인한다. 승인 화면에는 서버 이름이 `plugin-bigvalue-realestate-bigvalue-realestate`로 표시될 수 있다.
+2. 인증이 필요하면 사용자가 빅밸류 연결을 선택해 브라우저에서 로그인하고 접근 권한에 동의하도록 안내한다. 플러그인에 서버가 포함되어 있으므로 같은 주소를 다시 등록하지 않는다.
+3. 상태 확인만 요청받으면 여기서 결과를 보고하고 종료한다. 도구 응답 테스트까지 요청받으면 `get_product_contract`에 `{"product":"realdeal_history"}`를 전달해 조회 조건을 확인한다. 실제 거래 내역을 조회하지 않는다.
 
 ## Claude Code 경로
 

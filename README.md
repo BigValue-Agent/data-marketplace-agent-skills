@@ -84,6 +84,14 @@ codex plugin marketplace add BigValue-Agent/data-marketplace-agent-skills
 
 로컬 마켓플레이스는 공개 플러그인 디렉터리와 별개입니다. 이용 가능한 메뉴와 관리 정책은 사용 환경에 따라 다를 수 있습니다. 자세한 내용은 [OpenAI 플러그인 문서](https://developers.openai.com/plugins/build/plugins)를 참고합니다.
 
+### Cursor (Grok Build) 로컬 테스트
+
+1. 로컬 플러그인 가져오기가 허용된 편집기에서 이 저장소의 내용을 `~/.cursor/plugins/local/bigvalue-realestate/`에 복사합니다. 해당 폴더 바로 아래에 `.cursor-plugin/plugin.json`, `.mcp.json`, `skills/`가 있어야 합니다.
+2. 편집기를 다시 시작하고 **Customize**에서 스킬과 MCP 서버를 확인합니다. 같은 서버를 수동으로 추가할 필요가 없습니다.
+3. 빅밸류 MCP 연결을 선택해 브라우저에서 로그인하고 접근에 동의합니다. 먼저 “실제 거래 내역은 조회하지 말고 `get_product_contract`로 `realdeal_history`의 필수 조회 조건만 알려줘”라고 요청해 보세요.
+
+[로컬 플러그인 테스트 안내](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally)
+
 ### 스킬만 설치
 
 스킬 설치를 지원하는 다른 AI 도구에서는 다음 명령을 사용할 수 있습니다. 실행하려면 Node.js와 npm이 필요합니다.
