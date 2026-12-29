@@ -84,6 +84,14 @@ Restart the app, then select the registered marketplace in the Plugins Directory
 
 Local marketplaces are separate from the public plugin directory. Available menus and administrative policies may vary by environment. See the [OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins) for details.
 
+### Cursor (Grok Build) local test
+
+1. With local plugin imports enabled, copy the contents of this repository to `~/.cursor/plugins/local/bigvalue-realestate/`. The folder should directly contain `.cursor-plugin/plugin.json`, `.mcp.json` and `skills/`.
+2. Restart the editor. Check **Customize** for the skills and the bundled MCP server. Skip manual MCP registration to avoid a duplicate connection.
+3. Select the BigValue connection, sign in and grant access in the browser. Try asking “Use `get_product_contract` to list the required inputs for `realdeal_history`. Do not retrieve transaction records.”
+
+[Local plugin testing guide](https://docs.grok.com/build/agents-window/plugins#test-plugins-locally)
+
 ### Skills-only installation
 
 For other AI tools that support skill installation, use the following command. Node.js and npm are required.

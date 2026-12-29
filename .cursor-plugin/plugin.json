@@ -1,0 +1,21 @@
+{
+  "name": "bigvalue-realestate",
+  "version": "0.1.49",
+  "description": "한국 주거용 부동산 단지를 검색하고 실거래가를 비교합니다. Search Korean housing complexes, compare transactions and build apps with BigValue data.",
+  "author": {
+    "name": "BigValue"
+  },
+  "homepage": "https://datamarket.bigvalue.ai",
+  "repository": "https://github.com/BigValue-Agent/data-marketplace-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "korea",
+    "real-estate",
+    "apartments",
+    "실거래가",
+    "부동산",
+    "mcp"
+  ],
+  "logo": "./.claude-plugin/icon.png",
+  "mcpServers": "./.mcp.json"
+}
